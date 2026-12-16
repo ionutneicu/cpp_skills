@@ -1,0 +1,15 @@
+{
+  "name": "cpp-skills",
+  "owner": {
+    "name": "Ionut Neicu"
+  },
+  "description": "Shared Claude Code skills for modern C++ projects.",
+  "plugins": [
+    {
+      "name": "cpp-skills",
+      "source": "./",
+      "description": "Modern C++ (C++20/23) skills: zero-cost composition with concepts and CTAD, GoogleTest/GoogleMock test architecture, deterministic virtual time.",
+      "version": "0.1.0"
+    }
+  ]
+}

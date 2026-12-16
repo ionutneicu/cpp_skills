@@ -1,0 +1,30 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/validate.sh
+
+  examples:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sanitize: ["", "address,undefined", "thread"]
+    name: examples ${{ matrix.sanitize || 'plain' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y g++ libgtest-dev libgmock-dev
+      - run: scripts/check-examples.sh
+        env:
+          CXX: g++
+          GTEST: system
+          SANITIZE: ${{ matrix.sanitize }}
+          # ThreadSanitizer is ~10x slower; fewer rounds still exercise the race windows.
+          STRESS_ITERATIONS: ${{ matrix.sanitize == 'thread' && '2000' || '5000' }}

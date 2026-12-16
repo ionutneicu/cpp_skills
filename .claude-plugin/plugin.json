@@ -1,0 +1,8 @@
+{
+  "name": "cpp-skills",
+  "version": "0.1.0",
+  "description": "Modern C++ (C++20/23) skills: zero-cost composition with concepts and CTAD, GoogleTest/GoogleMock test architecture, deterministic virtual time.",
+  "author": { "name": "Ionut Neicu" },
+  "repository": "https://github.com/ionutneicu/cpp_skills",
+  "keywords": ["c++", "cpp", "googletest", "gmock", "testing", "concepts"]
+}
