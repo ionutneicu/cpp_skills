@@ -141,5 +141,4 @@ with `` ```cpp check ``, add it to the table above, run `make check`, bump the v
 
 ## License
 
-No license has been chosen yet. Add a `LICENSE` file before sharing outside your
-own projects (the public plugin directory requires one).
+[MIT](LICENSE)
